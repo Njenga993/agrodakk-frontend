@@ -1,186 +1,124 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
-import { getStrapiURL } from "@/lib/strapi";
+import LeafMark from "@/components/brand/LeafMark";
 
 interface AboutSnippetProps {
   siteName?: string;
 }
 
-const images = [
-  { src: "/uploads/image_f93a3adfdf.png", alt: "Vegetable seedlings" },
-  { src: "/uploads/TK_16872_0e61895da7.jpg", alt: "vegetables ready for processing" },
-  { src: "/uploads/Managu_right_90b0fbbca0.jpeg", alt: "Packed products ready for export" },
+const PROMISES = [
+  { title: "Sourced from smallholders", text: "We buy directly from farmers in Kitale and Trans Nzoia, paying fair prices." },
+  { title: "Hand-sorted, gently dried", text: "Every leaf is checked by hand, then dried to lock in colour and nutrients." },
+  { title: "Export-ready packaging", text: "Sealed, labelled and traceable packs built for local shelves and global buyers." },
 ];
 
-const stats = [
-  { value: "500+", label: "Farmers Supported" },
-  { value: "12+", label: "Product Lines" },
-  { value: "8 yrs", label: "In Agribusiness" },
-];
-
-export default function AboutSnippet({ siteName = "AgroDakk Foods" }: AboutSnippetProps) {
-  const [active, setActive] = useState(0);
-
+export default function AboutSnippet({ siteName = "Agrodakk Foods" }: AboutSnippetProps) {
   return (
-    <section style={{ background: "#f7f3ed" }} className="py-24 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-5">
+    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+        {/* ── Left: photo collage ── */}
+        <div className="relative order-2 lg:order-1">
+          <div className="grid grid-cols-5 grid-rows-6 gap-4 h-[460px] md:h-[560px]">
+            <div className="col-span-3 row-span-6 rounded-[28px] overflow-hidden">
+              <img
+                src="/images/gallery/staff-trio-banner.webp"
+                alt="Agrodakk staff beside the product banner"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="col-span-2 row-span-3 rounded-[28px] overflow-hidden">
+              <img
+                src="/images/gallery/thumbs/sorting-fresh-leaves.webp"
+                alt="Hand-sorting fresh leaves"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="col-span-2 row-span-3 rounded-[28px] overflow-hidden">
+              <img
+                src="/images/gallery/thumbs/leaves-drying.webp"
+                alt="Leaves drying"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
 
-        {/* Section label */}
-        <div className="flex items-center gap-3 mb-12">
-          <span className="block w-10 h-px" style={{ background: "#7aad5e" }} />
-          <span
-            className="text-xs font-semibold uppercase tracking-widest"
-            style={{ color: "#4a6741" }}
-          >
-            About {siteName}
-          </span>
+          {/* Rotating badge */}
+          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 lg:left-[60%] w-32 h-32 md:w-36 md:h-36 rounded-full bg-white flex items-center justify-center shadow-[0_20px_40px_-15px_rgba(5,40,124,0.35)]">
+            <svg viewBox="0 0 120 120" className="absolute inset-2 animate-spin-slow" aria-hidden="true">
+              <defs>
+                <path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
+              </defs>
+              <text fontSize="8.6" fontWeight="700" letterSpacing="2.05" fill="#05287c">
+                <textPath href="#badge-circle">CONNECTING FARMERS • TO GLOBAL MARKET • </textPath>
+              </text>
+            </svg>
+            <span className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "var(--green)" }}>
+              <LeafMark className="w-8 h-8" leafColor="#ffffff" stemColor="#ffffff" />
+            </span>
+          </div>
         </div>
 
-        {/* Main asymmetric grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6 items-stretch">
-
-          {/* ── Left: Big image with thumbnail switcher ── */}
-          <div className="relative rounded-2xl overflow-hidden" style={{ minHeight: "520px" }}>
-            {/* Main image */}
-            {images.map((img, i) => (
-              <img
-                key={i}
-                src={getStrapiURL(img.src)}
-                alt={img.alt}
-                className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
-                style={{ opacity: active === i ? 1 : 0 }}
-              />
-            ))}
-
-            {/* Dark scrim at bottom */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background: "linear-gradient(to top, rgba(20,30,15,0.65) 0%, transparent 55%)",
-              }}
-            />
-
-            {/* Bottom: caption + thumbnails */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between gap-4">
-              <p className="text-white text-sm font-medium" style={{ opacity: 0.9 }}>
-                {images[active].alt}
-              </p>
-
-              {/* Thumbnails */}
-              <div className="flex gap-2 flex-shrink-0">
-                {images.map((img, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActive(i)}
-                    className="rounded-lg overflow-hidden transition-all duration-300"
-                    style={{
-                      width: "52px",
-                      height: "52px",
-                      border: active === i ? "2px solid #7aad5e" : "2px solid rgba(255,255,255,0.3)",
-                      opacity: active === i ? 1 : 0.65,
-                      transform: active === i ? "scale(1.08)" : "scale(1)",
-                    }}
-                    aria-label={img.alt}
-                  >
-                    <img
-                      src={getStrapiURL(img.src)}
-                      alt={img.alt}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* ── Right: Text panel ── */}
-          <div
-            className="rounded-2xl flex flex-col justify-between p-10"
-            style={{ background: "#ffffff" }}
+        {/* ── Right: copy ── */}
+        <div className="order-1 lg:order-2">
+          <span
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] rounded-full px-3.5 py-1.5 mb-6"
+            style={{ background: "var(--green-50)", color: "var(--green)" }}
           >
-            {/* Top: heading + body */}
-            <div>
-              <h2
-                className="text-3xl xl:text-4xl font-bold leading-tight mb-6"
-                style={{ color: "#1e2a1a", letterSpacing: "-0.02em" }}
-              >
-                Rooted in Kenya.
-                <br />
-                <span style={{ color: "#3d5c35" }}>Built for the World.</span>
-              </h2>
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--green)" }} />
+            About {siteName}
+          </span>
+          <h2
+            className="leading-[1.08] mb-6"
+            style={{ fontSize: "clamp(2.1rem, 4vw, 3.3rem)", color: "var(--navy)" }}
+          >
+            Rooted in Kitale.{" "}
+            <span className="italic" style={{ color: "var(--green)" }}>
+              Built for the world.
+            </span>
+          </h2>
+          <p className="text-lg leading-relaxed mb-10" style={{ color: "var(--body)" }}>
+            {siteName} is a Kenyan agribusiness turning traditional African vegetables and chillies into
+            shelf-stable, nutrient-rich products. We partner with smallholder farmers to promote sustainable
+            agriculture and open doors to new markets, one harvest at a time.
+          </p>
 
-              <p className="text-base leading-relaxed mb-4" style={{ color: "#5a5347" }}>
-                {siteName}  is a Kenyan agribusiness dedicated to producing and supplying
-                high-quality agricultural products for local and international markets. Based
-                in Kitale, we partner with smallholder farmers to promote sustainable
-                agriculture and inclusive market access.
-              </p>
-
-              <p className="text-base leading-relaxed" style={{ color: "#5a5347" }}>
-                Committed to quality, integrity, and innovation — connecting farmers
-                to global opportunities, one harvest at a time.
-              </p>
-            </div>
-
-            {/* Middle: Stats */}
-            <div
-              className="grid grid-cols-3 gap-4 py-8 my-8"
-              style={{ borderTop: "1px solid #e8e0d4", borderBottom: "1px solid #e8e0d4" }}
-            >
-              {stats.map((s) => (
-                <div key={s.label} className="text-center">
-                  <div className="text-2xl font-bold" style={{ color: "#3d5c35" }}>
-                    {s.value}
-                  </div>
-                  <div className="text-xs mt-1 leading-tight" style={{ color: "#8a7d6e" }}>
-                    {s.label}
-                  </div>
+          <ul className="space-y-5 mb-10">
+            {PROMISES.map((p) => (
+              <li key={p.title} className="flex gap-4">
+                <span
+                  className="flex-shrink-0 mt-0.5 w-8 h-8 rounded-full flex items-center justify-center"
+                  style={{ background: "var(--navy)", color: "#ffffff" }}
+                >
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="font-semibold" style={{ color: "var(--navy-900)" }}>
+                    {p.title}
+                  </p>
+                  <p className="text-sm leading-relaxed mt-0.5" style={{ color: "var(--body)" }}>
+                    {p.text}
+                  </p>
                 </div>
-              ))}
-            </div>
+              </li>
+            ))}
+          </ul>
 
-            {/* Bottom: CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/about"
-                className="flex-1 flex items-center justify-center gap-2 text-white text-sm font-semibold py-3 px-5 rounded-lg transition-colors"
-                style={{ background: "#3d5c35", letterSpacing: "0.02em" }}
-                onMouseEnter={(e) =>
-                  ((e.currentTarget as HTMLAnchorElement).style.background = "#2e4528")
-                }
-                onMouseLeave={(e) =>
-                  ((e.currentTarget as HTMLAnchorElement).style.background = "#3d5c35")
-                }
-              >
-                Our Story
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-
-              <Link
-                href="/contact"
-                className="flex-1 flex items-center justify-center text-sm font-semibold py-3 px-5 rounded-lg transition-colors"
-                style={{
-                  color: "#3d5c35",
-                  border: "1.5px solid #b0c9a0",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.background = "#f4f8f1";
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "#3d5c35";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.background = "transparent";
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "#b0c9a0";
-                }}
-              >
-                Partner With Us
-              </Link>
-            </div>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-2 rounded-full font-semibold text-sm px-7 py-4 text-white transition-colors hover:bg-[#071d57]"
+              style={{ background: "var(--navy)" }}
+            >
+              Read our story
+              <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </Link>
+            <Link href="/contact" className="text-sm font-semibold underline underline-offset-4 decoration-2" style={{ color: "var(--green)", textDecorationColor: "var(--green-100)" }}>
+              Partner with us
+            </Link>
           </div>
-
         </div>
       </div>
     </section>

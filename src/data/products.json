@@ -22,10 +22,22 @@
       },
       "images": [
         {
-          "id": 15,
-          "documentId": "i965rconz3rg6edkxx7e8ep7",
-          "url": "/uploads/Kunde_right_e947e49fee.jpeg",
-          "alternativeText": null
+          "id": 900,
+          "documentId": "gallery-kunde-packs",
+          "url": "/images/products/kunde-packs.webp",
+          "alternativeText": "Dried Kunde (cowpea leaves) packs"
+        },
+        {
+          "id": 901,
+          "documentId": "gallery-kunde-saga-packs",
+          "url": "/images/products/kunde-saga-packs.webp",
+          "alternativeText": "Kunde and Saga packs"
+        },
+        {
+          "id": 902,
+          "documentId": "gallery-kunde-packs-table",
+          "url": "/images/products/kunde-packs-table.webp",
+          "alternativeText": "Kunde packs on the packing table"
         }
       ]
     },
@@ -61,10 +73,16 @@
       },
       "images": [
         {
-          "id": 16,
-          "documentId": "yiozrerb2xlaerpewr83ym30",
-          "url": "/uploads/Managu_right_90b0fbbca0.jpeg",
-          "alternativeText": null
+          "id": 910,
+          "documentId": "gallery-managu-packs",
+          "url": "/images/products/managu-packs.webp",
+          "alternativeText": "Dried Managu (African nightshade) packs"
+        },
+        {
+          "id": 911,
+          "documentId": "gallery-terere-managu-packs",
+          "url": "/images/products/terere-managu-packs.webp",
+          "alternativeText": "Managu and Terere packs"
         }
       ]
     },
@@ -164,6 +182,12 @@
           "documentId": "x3c3p1urfywlj4e7coxu9kdn",
           "url": "/uploads/image2_57bd3b9830.png",
           "alternativeText": null
+        },
+        {
+          "id": 920,
+          "documentId": "gallery-sorting-red-chillies",
+          "url": "/images/products/sorting-red-chillies.webp",
+          "alternativeText": "Red chillies being sorted at our facility"
         }
       ]
     },
@@ -189,10 +213,16 @@
       },
       "images": [
         {
-          "id": 19,
-          "documentId": "fnsjtovzan6x76wnliqokdal",
-          "url": "/uploads/saaga_right_40ed2d25f8.jpeg",
-          "alternativeText": null
+          "id": 920,
+          "documentId": "gallery-saga-kunde-packs",
+          "url": "/images/products/saga-kunde-packs.webp",
+          "alternativeText": "Dried Saga (spider plant) packs"
+        },
+        {
+          "id": 921,
+          "documentId": "gallery-saga-kunde-packs-stack",
+          "url": "/images/products/saga-kunde-packs-stack.webp",
+          "alternativeText": "Saga packs stacked"
         }
       ]
     },
@@ -228,10 +258,16 @@
       },
       "images": [
         {
-          "id": 20,
-          "documentId": "yzuenwhq4h9adsrye8t9it7r",
-          "url": "/uploads/image_0efbc2518e.png",
-          "alternativeText": null
+          "id": 930,
+          "documentId": "gallery-terere-packs",
+          "url": "/images/products/terere-packs.webp",
+          "alternativeText": "Dried Terere (common amaranth) packs"
+        },
+        {
+          "id": 931,
+          "documentId": "gallery-mixed-vegetable-packs",
+          "url": "/images/products/mixed-vegetable-packs.webp",
+          "alternativeText": "Terere with our vegetable range"
         }
       ]
     }

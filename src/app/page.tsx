@@ -6,13 +6,14 @@ import FeaturedProducts from "@/components/home/FeaturedProducts";
 import DidYouKnow from "@/components/home/DidYouKnow";
 import CTASection from "@/components/home/CTASection";
 import FeaturedBlogs from "@/components/home/FeaturedBlogs";
+import GalleryTeaser from "@/components/home/GalleryTeaser";
 
 export default async function Home() {
-  let siteName = "AgroDakk Foods";
+  let siteName = "Agrodakk Foods";
   
   try {
     const settings = await getSiteSettings();
-    siteName = settings?.data?.siteName || "AgroDakk Foods";
+    siteName = settings?.data?.siteName || "Agrodakk Foods";
   } catch (e) {
     console.log("Settings loading...");
   }
@@ -24,6 +25,7 @@ export default async function Home() {
       <AboutSnippet siteName={siteName} />
       <FeaturedProducts />
       <DidYouKnow />
+      <GalleryTeaser />
       <FeaturedBlogs />
       <CTASection />
     </main>

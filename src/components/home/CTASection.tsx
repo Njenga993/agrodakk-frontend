@@ -1,192 +1,130 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/api";
+import LeafMark from "@/components/brand/LeafMark";
+
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Kitale%2C+Kenya";
 
 export default async function CTASection() {
-  let settings = null;
+  let settings: any = null;
   try {
     const res = await getSiteSettings();
     settings = res?.data;
   } catch (e) {}
 
+  const email = settings?.contactEmail || "agrodakk@gmail.com";
+  const phone = settings?.contactPhone as string | undefined;
+  const whatsapp = phone ? `https://wa.me/${phone.replace(/\D/g, "")}` : null;
+  const address = (settings?.address || "Kitale, Kenya").replace(/^Address:\s*/i, "");
+
   const contactItems = [
-    {
-      label: "Head Office",
-      value: settings?.address || "Kitale, Kenya",
-      href: null,
-      icon: (
-        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      ),
-    },
-    {
-      label: "Email",
-      value: settings?.contactEmail || "agrodakk@gmail.com",
-      href: `mailto:${settings?.contactEmail || "agrodakk@gmail.com"}`,
-      icon: (
-        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      ),
-    },
-    ...(settings?.contactPhone
-      ? [
-          {
-            label: "Phone",
-            value: settings.contactPhone,
-            href: `tel:${settings.contactPhone}`,
-            icon: (
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-            ),
-          },
-        ]
+    { label: "Head office", value: address, href: MAPS_URL, icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z" },
+    { label: "Email", value: email, href: `mailto:${email}`, icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" },
+    ...(phone
+      ? [{ label: "Phone", value: phone, href: `tel:${phone.replace(/\s/g, "")}`, icon: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" }]
       : []),
-    {
-      label: "Markets",
-      value: "Local (Kenya) & International Export",
-      href: null,
-      icon: (
-        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-    },
   ];
 
   return (
-    <section className="py-24 overflow-hidden" style={{ background: "#1e2a1a" }}>
+    <section className="py-24 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
+        <div
+          className="relative grid lg:grid-cols-2 rounded-[32px] overflow-hidden"
+          style={{ background: "linear-gradient(150deg, var(--navy) 0%, var(--navy-950) 100%)" }}
+        >
+          <LeafMark
+            className="absolute -left-16 -top-10 w-[380px] opacity-[0.06] pointer-events-none"
+            leafColor="#ffffff"
+            stemColor="#ffffff"
+          />
 
-        {/* Header */}
-        <div className="mb-16">
-          <div className="flex items-center gap-3 mb-5">
-            <span className="block w-8 h-px" style={{ background: "#7aad5e" }} />
-            <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#7aad5e" }}>
-              Let's Work Together
+          {/* ── Copy + contacts ── */}
+          <div className="relative p-8 md:p-14">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "#9fd4b0" }}>
+              Let's work together
             </span>
-          </div>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2
-              className="text-3xl md:text-5xl font-bold leading-tight"
-              style={{ color: "#f0ebe0", letterSpacing: "-0.02em", maxWidth: "560px" }}
-            >
-              Partner With Us Today
+            <h2 className="mt-5 mb-5 leading-[1.06] text-white" style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.6rem)" }}>
+              Let's grow <span className="italic" style={{ color: "var(--green-400)" }}>together.</span>
             </h2>
-            <p className="text-base leading-relaxed md:max-w-xs" style={{ color: "#7a8f72" }}>
-              Looking for premium dried vegetables? We supply bulk orders for local and
-              international markets. Let's grow together.
+            <p className="leading-relaxed mb-10 max-w-md" style={{ color: "rgba(221,229,245,0.75)" }}>
+              Whether you're a farmer looking to partner, a retailer stocking up, or an importer sourcing
+              African vegetables and chillies, we'd love to hear from you.
             </p>
-          </div>
-        </div>
 
-        {/* Main grid */}
-        <div className="grid lg:grid-cols-2 gap-6">
-
-          {/* Map placeholder */}
-          <div
-            className="rounded-2xl overflow-hidden relative"
-            style={{
-              minHeight: "340px",
-              background: "#162012",
-              border: "1px solid rgba(122,173,94,0.12)",
-            }}
-          >
-            {/* Subtle grid texture */}
-            <div
-              className="absolute inset-0 opacity-[0.04]"
-              style={{
-                backgroundImage: `linear-gradient(rgba(122,173,94,1) 1px, transparent 1px),
-                                  linear-gradient(90deg, rgba(122,173,94,1) 1px, transparent 1px)`,
-                backgroundSize: "40px 40px",
-              }}
-            />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-              <div
-                className="w-14 h-14 rounded-xl flex items-center justify-center"
-                style={{ background: "rgba(122,173,94,0.1)", border: "1px solid rgba(122,173,94,0.2)" }}
-              >
-                <svg className="w-7 h-7" style={{ color: "#7aad5e" }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div className="text-center">
-                <p className="font-semibold" style={{ color: "#e8f0e0" }}>Kitale, Kenya</p>
-                <p className="text-xs mt-1" style={{ color: "#4a6041" }}>Map will be embedded here</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact panel */}
-          <div
-            className="rounded-2xl p-8 lg:p-10 flex flex-col justify-between"
-            style={{
-              background: "#162012",
-              border: "1px solid rgba(122,173,94,0.12)",
-            }}
-          >
-            {/* Contact items */}
-            <div className="space-y-0 divide-y" style={{ borderColor: "rgba(122,173,94,0.08)" }}>
-              {contactItems.map((item) => (
-                <div key={item.label} className="flex items-start gap-4 py-5 first:pt-0">
-                  {/* Icon */}
-                  <div
-                    className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                    style={{
-                      background: "rgba(122,173,94,0.08)",
-                      color: "#7aad5e",
-                    }}
-                  >
-                    {item.icon}
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "#4a6041" }}>
-                      {item.label}
-                    </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="text-sm transition-colors"
-                        style={{ color: "#a8b8a0" }}
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-sm" style={{ color: "#a8b8a0" }}>
-                        {item.value}
-                      </p>
-                    )}
-                  </div>
-                </div>
+            <div className="space-y-3 mb-10">
+              {contactItems.map((c) => (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  target={c.href.startsWith("http") ? "_blank" : undefined}
+                  rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="group flex items-center gap-4 rounded-2xl p-3 pr-5 transition-colors hover:bg-white/[0.06]"
+                >
+                  <span className="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: "rgba(63,174,98,0.16)", color: "#9fd4b0" }}>
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d={c.icon} />
+                    </svg>
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: "rgba(221,229,245,0.5)" }}>
+                      {c.label}
+                    </span>
+                    <span className="block text-white truncate">{c.value}</span>
+                  </span>
+                  <svg className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </a>
               ))}
             </div>
 
-            {/* CTA buttons */}
-            <div
-              className="flex gap-3 mt-8 pt-8"
-              style={{ borderTop: "1px solid rgba(122,173,94,0.1)" }}
-            >
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="flex-1 text-center text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
-                style={{ background: "#3d5c35", color: "#ffffff" }}
+                className="inline-flex items-center rounded-full font-semibold text-sm px-7 py-4 text-white transition-colors hover:bg-[#0a5524]"
+                style={{ background: "var(--green)" }}
               >
-                Contact Us
+                Get a quote
               </Link>
-              <Link
-                href="/products"
-                className="flex-1 text-center text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
-                style={{
-                  border: "1.5px solid rgba(122,173,94,0.25)",
-                  color: "#a8b8a0",
-                }}
-              >
-                Browse Products
-              </Link>
+              {whatsapp && (
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full font-semibold text-sm px-7 py-4 text-white transition-colors hover:bg-white hover:text-[#05287c]"
+                  style={{ border: "1.5px solid rgba(255,255,255,0.35)" }}
+                >
+                  Chat on WhatsApp
+                </a>
+              )}
             </div>
+          </div>
+
+          {/* ── Photo with location card ── */}
+          <div className="relative min-h-[360px] lg:min-h-full">
+            <img
+              src="/images/gallery/sorting-fresh-leaves.webp"
+              alt="Agrodakk Foods facility in Kitale"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 lg:bg-gradient-to-r from-[#031645]/60 via-transparent to-transparent" />
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group absolute left-6 right-6 bottom-6 md:left-auto md:w-80 flex items-center gap-4 rounded-2xl bg-white p-4 shadow-xl"
+            >
+              <span className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: "var(--green)" }}>
+                <LeafMark className="w-7 h-7" leafColor="#ffffff" stemColor="#ffffff" />
+              </span>
+              <span className="flex-1">
+                <span className="block font-display text-lg leading-tight" style={{ color: "var(--navy)" }}>
+                  Visit us in Kitale
+                </span>
+                <span className="block text-xs mt-0.5 font-semibold" style={{ color: "var(--green)" }}>
+                  Get directions →
+                </span>
+              </span>
+            </a>
           </div>
         </div>
       </div>

@@ -12,6 +12,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/products", label: "Products" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
@@ -25,9 +26,9 @@ export default function Navbar() {
     <header
       className="sticky top-0 z-30 backdrop-blur-md"
       style={{
-        background: "rgba(255,253,248,0.97)",
-        borderBottom: "1px solid #ddd6c8",
-        boxShadow: "0 1px 8px rgba(90,70,40,0.06)",
+        background: "rgba(255,255,255,0.94)",
+        borderBottom: "1px solid #DDE3EE",
+        boxShadow: "0 1px 8px rgba(5,40,124,0.06)",
       }}
     >
       <nav className="max-w-7xl mx-auto px-5">
@@ -39,7 +40,7 @@ export default function Navbar() {
           <Link href="/" className="flex-shrink-0 flex items-center">
             <img
               src={LOGO_URL}
-              alt="AgroDakk Foods"
+              alt="Agrodakk Foods"
               className="h-40 w-auto object-contain"
             />
           </Link>
@@ -53,23 +54,23 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   style={{
-                    color: isActive ? "#3d5c35" : "#6b6355",
+                    color: isActive ? "#0E6D2F" : "#4A5570",
                     fontWeight: isActive ? 600 : 400,
                     fontSize: "0.9rem",
                     letterSpacing: "0.01em",
                     paddingBottom: "2px",
-                    borderBottom: isActive ? "2px solid #7aad5e" : "2px solid transparent",
+                    borderBottom: isActive ? "2px solid #3FAE62" : "2px solid transparent",
                     transition: "all 0.2s ease",
                   }}
                   onMouseEnter={(e) => {
                     if (!isActive) {
-                      (e.currentTarget as HTMLAnchorElement).style.color = "#3d5c35";
-                      (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "#c8dbb8";
+                      (e.currentTarget as HTMLAnchorElement).style.color = "#0E6D2F";
+                      (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "#CFE8D7";
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isActive) {
-                      (e.currentTarget as HTMLAnchorElement).style.color = "#6b6355";
+                      (e.currentTarget as HTMLAnchorElement).style.color = "#4A5570";
                       (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = "transparent";
                     }
                   }}
@@ -85,9 +86,9 @@ export default function Navbar() {
             <button
               onClick={openCart}
               className="relative flex items-center justify-center w-10 h-10 rounded-lg transition-colors"
-              style={{ color: "#6b6355" }}
+              style={{ color: "#4A5570" }}
               onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLButtonElement).style.background = "#f0ece4")
+                ((e.currentTarget as HTMLButtonElement).style.background = "#EEF2F9")
               }
               onMouseLeave={(e) =>
                 ((e.currentTarget as HTMLButtonElement).style.background = "transparent")
@@ -100,7 +101,7 @@ export default function Navbar() {
               {totalItems > 0 && (
                 <span
                   className="absolute -top-0.5 -right-0.5 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center"
-                  style={{ background: "#7aad5e" }}
+                  style={{ background: "#3FAE62" }}
                 >
                   {totalItems}
                 </span>
@@ -110,12 +111,12 @@ export default function Navbar() {
             <Link
               href="/contact"
               className="text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors"
-              style={{ background: "#3d5c35", letterSpacing: "0.02em" }}
+              style={{ background: "#0E6D2F", letterSpacing: "0.02em" }}
               onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLAnchorElement).style.background = "#2e4528")
+                ((e.currentTarget as HTMLAnchorElement).style.background = "#0A5524")
               }
               onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLAnchorElement).style.background = "#3d5c35")
+                ((e.currentTarget as HTMLAnchorElement).style.background = "#0E6D2F")
               }
             >
               Get a Quote
@@ -132,9 +133,9 @@ export default function Navbar() {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="z-10 flex items-center justify-center w-10 h-10 rounded-lg transition-colors"
-              style={{ color: "#4a6741" }}
+              style={{ color: "#0E6D2F" }}
               onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLButtonElement).style.background = "#f0ece4")
+                ((e.currentTarget as HTMLButtonElement).style.background = "#EEF2F9")
               }
               onMouseLeave={(e) =>
                 ((e.currentTarget as HTMLButtonElement).style.background = "transparent")
@@ -158,7 +159,7 @@ export default function Navbar() {
             >
               <img
                 src={LOGO_URL}
-                alt="AgroDakk Foods"
+                alt="Agrodakk Foods"
                 className="h-40 w-auto object-contain"
               />
             </Link>
@@ -167,9 +168,9 @@ export default function Navbar() {
             <button
               onClick={openCart}
               className="z-10 relative flex items-center justify-center w-10 h-10 rounded-lg transition-colors"
-              style={{ color: "#4a6741" }}
+              style={{ color: "#0E6D2F" }}
               onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLButtonElement).style.background = "#f0ece4")
+                ((e.currentTarget as HTMLButtonElement).style.background = "#EEF2F9")
               }
               onMouseLeave={(e) =>
                 ((e.currentTarget as HTMLButtonElement).style.background = "transparent")
@@ -182,7 +183,7 @@ export default function Navbar() {
               {totalItems > 0 && (
                 <span
                   className="absolute -top-0.5 -right-0.5 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center"
-                  style={{ background: "#7aad5e" }}
+                  style={{ background: "#3FAE62" }}
                 >
                   {totalItems}
                 </span>
@@ -194,7 +195,7 @@ export default function Navbar() {
           {mobileOpen && (
             <div
               className="pb-6"
-              style={{ borderTop: "1px solid #e4ddd2" }}
+              style={{ borderTop: "1px solid #E3E8F0" }}
             >
               <div className="flex flex-col pt-2">
                 {navLinks.map((link) => {
@@ -206,10 +207,10 @@ export default function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className="px-4 py-3 text-sm font-medium transition-colors"
                       style={{
-                        color: isActive ? "#3d5c35" : "#6b6355",
+                        color: isActive ? "#0E6D2F" : "#4A5570",
                         fontWeight: isActive ? 600 : 400,
-                        borderLeft: isActive ? "3px solid #7aad5e" : "3px solid transparent",
-                        background: isActive ? "#f4f8f1" : "transparent",
+                        borderLeft: isActive ? "3px solid #3FAE62" : "3px solid transparent",
+                        background: isActive ? "#EEF7F1" : "transparent",
                       }}
                     >
                       {link.label}
@@ -221,7 +222,7 @@ export default function Navbar() {
                     href="/contact"
                     onClick={() => setMobileOpen(false)}
                     className="block text-white text-center text-sm font-semibold px-4 py-3 rounded-lg transition-colors"
-                    style={{ background: "#3d5c35", letterSpacing: "0.02em" }}
+                    style={{ background: "#0E6D2F", letterSpacing: "0.02em" }}
                   >
                     Get a Quote
                   </Link>

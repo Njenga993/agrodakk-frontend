@@ -16,7 +16,7 @@ export default function CartSlideOver() {
     );
 
     const message = [
-      "Hello AgroDakk Foods! 👋",
+      "Hello Agrodakk Foods! 👋",
       "I'd like to place the following order:",
       "",
       ...lines,

@@ -1,13 +1,11 @@
-﻿
+
 import productsData from '@/data/products.json';
 import categoriesData from '@/data/categories.json';
-import servicesData from '@/data/services.json';
 import blogsData from '@/data/blogs.json';
 import siteSettingsData from '@/data/site-settings.json';
 import type {
   Product,
   ProductCategory,
-  Service,
   BlogArticle,
   SiteSettings,
   StrapiCollectionResponse,
@@ -43,19 +41,6 @@ export function getProduct(slug: string) {
 
 export function getCategories() {
   return respond<StrapiCollectionResponse<ProductCategory>>(categoriesData as unknown as StrapiCollectionResponse<ProductCategory>);
-}
-
-export function getServices() {
-  return respond<StrapiCollectionResponse<Service>>(servicesData as unknown as StrapiCollectionResponse<Service>);
-}
-
-export function getFeaturedServices() {
-  const data = servicesData as unknown as StrapiCollectionResponse<Service>;
-  const featured = data.data.filter(s => s.featured);
-  return respond<StrapiCollectionResponse<Service>>({
-    data: featured,
-    meta: data.meta,
-  });
 }
 
 export function getBlogs() {

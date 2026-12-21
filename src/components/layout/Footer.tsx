@@ -4,12 +4,13 @@
 import Link from "next/link";
 
 const LOGO_URL     = "/uploads/logo_all_f2a38cd5c8.jpeg";
-const CHILLI_IMAGE = "/flake_powder.png"; // swap with your actual filename under /public
+const CHILLI_IMAGE = "/images/gallery/leaves-drying-closeup.webp";
 
 const quickLinks = [
   { href: "/",         label: "Home"      },
   { href: "/about",    label: "About Us"  },
   { href: "/products", label: "Products"  },
+  { href: "/gallery",  label: "Gallery"   },
   { href: "/blog",     label: "Blog"      },
   { href: "/contact",  label: "Contact"   },
 ];
@@ -63,7 +64,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden" style={{ background: "#0b1509" }}>
+    <footer className="relative overflow-hidden" style={{ background: "#031645" }}>
 
       {/* ── Chilli background image — full bleed, very low opacity ── */}
       <img
@@ -71,19 +72,19 @@ export default function Footer() {
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
-        style={{ objectPosition: "center 40%", opacity: 0.7 }}
+        style={{ objectPosition: "center 40%", opacity: 0.55 }}
       />
 
       {/* ── Dark overlay to keep text readable ── */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: "rgba(11,21,9,0.82)" }}
+        style={{ background: "rgba(3,22,69,0.9)" }}
       />
 
       {/* ── Top dual-tone accent bar ── */}
       <div className="relative flex" style={{ height: "3px" }}>
-        <div className="flex-1" style={{ background: "rgba(122,173,94,0.55)" }} />
-        <div className="flex-1" style={{ background: "rgba(185,85,40,0.55)" }} />
+        <div className="flex-1" style={{ background: "rgba(63,174,98,0.55)" }} />
+        <div className="flex-1" style={{ background: "rgba(91,123,213,0.55)" }} />
       </div>
 
       {/* ── Product identity strip ── */}
@@ -95,11 +96,11 @@ export default function Footer() {
           <div className="flex items-center gap-2.5">
             <span
               className="block w-1.5 h-1.5 rounded-full"
-              style={{ background: "#7aad5e" }}
+              style={{ background: "#3FAE62" }}
             />
             <span
               className="font-semibold uppercase tracking-widest"
-              style={{ fontSize: "9px", color: "#7aad5e" }}
+              style={{ fontSize: "9px", color: "#3FAE62" }}
             >
               Dried Vegetables
             </span>
@@ -108,11 +109,11 @@ export default function Footer() {
           <div className="flex items-center gap-2.5">
             <span
               className="block w-1.5 h-1.5 rounded-full"
-              style={{ background: "#c96b3a" }}
+              style={{ background: "#8FA8EE" }}
             />
             <span
               className="font-semibold uppercase tracking-widest"
-              style={{ fontSize: "9px", color: "#c96b3a" }}
+              style={{ fontSize: "9px", color: "#8FA8EE" }}
             >
               Dried Chilli
             </span>
@@ -144,7 +145,7 @@ export default function Footer() {
               >
                 <img
                   src={LOGO_URL}
-                  alt="AgroDakk Foods"
+                  alt="Agrodakk Foods"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -152,7 +153,7 @@ export default function Footer() {
 
             <p
               className="text-sm leading-relaxed mb-5 max-w-xs"
-              style={{ color: "#6a7d62" }}
+              style={{ color: "#9FB0D4" }}
             >
               Premium dried vegetables and chilli products sourced directly
               from Kenyan smallholder farmers. From farm to global markets
@@ -161,7 +162,7 @@ export default function Footer() {
 
             <p
               className="text-xs font-semibold uppercase tracking-widest mb-7"
-              style={{ color: "#3d5c35", letterSpacing: "0.12em" }}
+              style={{ color: "#3FAE62", letterSpacing: "0.12em" }}
             >
               Rooted in Nature, Committed to You
             </p>
@@ -179,9 +180,9 @@ export default function Footer() {
                   style={{
                     width      : "36px",
                     height     : "36px",
-                    background : "rgba(122,173,94,0.07)",
-                    color      : "#6a7d62",
-                    border     : "1px solid rgba(122,173,94,0.14)",
+                    background : "rgba(63,174,98,0.07)",
+                    color      : "#9FB0D4",
+                    border     : "1px solid rgba(63,174,98,0.14)",
                   }}
                 >
                   {social.icon}
@@ -194,7 +195,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h4
               className="text-xs font-semibold uppercase tracking-widest mb-6"
-              style={{ color: "#7aad5e", letterSpacing: "0.12em" }}
+              style={{ color: "#3FAE62", letterSpacing: "0.12em" }}
             >
               Quick Links
             </h4>
@@ -204,7 +205,7 @@ export default function Footer() {
                   <Link
                     href={link.href}
                     className="text-sm transition-colors duration-200"
-                    style={{ color: "#6a7d62" }}
+                    style={{ color: "#9FB0D4" }}
                   >
                     {link.label}
                   </Link>
@@ -217,7 +218,7 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <h4
               className="text-xs font-semibold uppercase tracking-widest mb-6"
-              style={{ color: "#7aad5e", letterSpacing: "0.12em" }}
+              style={{ color: "#3FAE62", letterSpacing: "0.12em" }}
             >
               Our Products
             </h4>
@@ -229,14 +230,14 @@ export default function Footer() {
                     className="block w-1 h-1 rounded-full flex-shrink-0"
                     style={{
                       background: product.toLowerCase().includes("chill")
-                        ? "#c96b3a"
-                        : "#3d5c35",
+                        ? "#8FA8EE"
+                        : "#3FAE62",
                     }}
                   />
                   <Link
                     href="/products"
                     className="text-sm transition-colors duration-200"
-                    style={{ color: "#6a7d62" }}
+                    style={{ color: "#9FB0D4" }}
                   >
                     {product}
                   </Link>
@@ -249,7 +250,7 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <h4
               className="text-xs font-semibold uppercase tracking-widest mb-6"
-              style={{ color: "#7aad5e", letterSpacing: "0.12em" }}
+              style={{ color: "#3FAE62", letterSpacing: "0.12em" }}
             >
               Contact
             </h4>
@@ -271,7 +272,7 @@ export default function Footer() {
                     </svg>
                   ),
                   content: (
-                    <a href="mailto:agrodakk@gmail.com" style={{ color: "#6a7d62" }}>
+                    <a href="mailto:agrodakk@gmail.com" style={{ color: "#9FB0D4" }}>
                       agrodakk@gmail.com
                     </a>
                   ),
@@ -286,10 +287,10 @@ export default function Footer() {
                 },
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex-shrink-0" style={{ color: "#3d5c35" }}>
+                  <span className="mt-0.5 flex-shrink-0" style={{ color: "#3FAE62" }}>
                     {item.icon}
                   </span>
-                  <span className="text-sm" style={{ color: "#6a7d62" }}>
+                  <span className="text-sm" style={{ color: "#9FB0D4" }}>
                     {item.content}
                   </span>
                 </li>
@@ -299,18 +300,18 @@ export default function Footer() {
             {/* Hours */}
             <div
               className="mt-7 pt-6"
-              style={{ borderTop: "1px solid rgba(122,173,94,0.1)" }}
+              style={{ borderTop: "1px solid rgba(63,174,98,0.1)" }}
             >
               <p
                 className="font-semibold uppercase tracking-widest mb-3"
-                style={{ fontSize: "10px", color: "#3d5c35", letterSpacing: "0.12em" }}
+                style={{ fontSize: "10px", color: "#3FAE62", letterSpacing: "0.12em" }}
               >
                 Business Hours
               </p>
-              <p className="text-xs mb-1" style={{ color: "#56644e" }}>
+              <p className="text-xs mb-1" style={{ color: "#9FB0D4" }}>
                 Mon &mdash; Fri: 8:00 AM &mdash; 5:00 PM
               </p>
-              <p className="text-xs" style={{ color: "#56644e" }}>
+              <p className="text-xs" style={{ color: "#9FB0D4" }}>
                 Sat: 9:00 AM &mdash; 1:00 PM
               </p>
             </div>
@@ -321,28 +322,28 @@ export default function Footer() {
       {/* ── Bottom bar ── */}
       <div
         className="relative"
-        style={{ borderTop: "1px solid rgba(122,173,94,0.08)" }}
+        style={{ borderTop: "1px solid rgba(63,174,98,0.08)" }}
       >
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs" style={{ color: "#3d5035" }}>
-            &copy; {new Date().getFullYear()} AgroDakk Foods Ltd. All rights reserved.
+          <p className="text-xs" style={{ color: "#8B9DC9" }}>
+            &copy; {new Date().getFullYear()} Agrodakk Foods Ltd. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-xs" style={{ color: "#3d5035" }}>
+          <div className="flex items-center gap-6 text-xs" style={{ color: "#8B9DC9" }}>
             <a
               href="#"
               className="transition-colors"
-              style={{ color: "#3d5035" }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#7aad5e")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#3d5035")}
+              style={{ color: "#8B9DC9" }}
+              onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#3FAE62")}
+              onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#8B9DC9")}
             >
               Privacy Policy
             </a>
             <a
               href="#"
               className="transition-colors"
-              style={{ color: "#3d5035" }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#7aad5e")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#3d5035")}
+              style={{ color: "#8B9DC9" }}
+              onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#3FAE62")}
+              onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#8B9DC9")}
             >
               Terms of Service
             </a>
@@ -356,12 +357,12 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors"
-            style={{ fontSize: "10px", color: "#2a3d25", letterSpacing: "0.08em" }}
-            onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#7aad5e")}
-            onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#2a3d25")}
+            style={{ fontSize: "10px", color: "#6F84B8", letterSpacing: "0.08em" }}
+            onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#3FAE62")}
+            onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#6F84B8")}
           >
             Designed &amp; Built by{" "}
-            <span className="font-semibold" style={{ color: "#3d5c35" }}>Kspace</span>
+            <span className="font-semibold" style={{ color: "#3FAE62" }}>Kspace</span>
           </a>
         </div>
       </div>

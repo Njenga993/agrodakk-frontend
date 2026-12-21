@@ -1,290 +1,199 @@
-
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import LeafMark from "@/components/brand/LeafMark";
 
-// Add/remove image paths here to control what appears in the slideshow
+// Add/remove slides here. `label` shows in the slide switcher.
 const HERO_SLIDES = [
-  {
-    src: "/uploads/Managu_right_90b0fbbca0.jpeg",
-    alt: "Fresh vegetables sourced from Kitale farms",
-    position: "60% center",
-  },
-  {
-    src: "/uploads/flake_powder_b46ce65d04.png",
-    alt: "Sukuma wiki harvested from Kitale farms",
-    position: "center center",
-  },
-  {
-    src: "/uploads/image_0efbc2518e.png",
-    alt: "Vegetables drying naturally in the sun",
-    position: "center 40%",
-  },
+  { src: "/images/gallery/sorting-fresh-leaves.webp", alt: "Staff hand-sorting fresh leaves before drying", position: "center center", label: "Hand-sorted" },
+  { src: "/images/gallery/mixed-vegetable-packs.webp", alt: "Packs of dried African vegetables", position: "center center", label: "Packed dried vegetables" },
+  { src: "/uploads/flake_powder_b46ce65d04.png", alt: "Packs of dried African chillies", position: "center 60%", label: "Packed Chillies" },
 ];
 
-const SLIDE_INTERVAL_MS = 5000;
+const SLIDE_INTERVAL_MS = 6000;
 
-const CHILLI_IMAGE = "/flake_powder.png";
-
-const STATS = [
-  { value: "500+", label: "Farmers partnered" },
-  { value: "12+",  label: "Product lines"     },
-  { value: "Kenya", label: "Kitale sourced"   },
-];
+const PRODUCT_CHIPS = ["Kunde", "Managu", "Saga", "Terere", "Chillies"];
 
 export default function HeroSection() {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
-    if (HERO_SLIDES.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, SLIDE_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, []);
+    const t = setTimeout(() => setActive((a) => (a + 1) % HERO_SLIDES.length), SLIDE_INTERVAL_MS);
+    return () => clearTimeout(t);
+  }, [active]);
 
   return (
-    <section
-      className="relative flex flex-col lg:flex-row"
-      style={{ minHeight: "100vh", background: "#0e1a0c" }}
-    >
-      {/* ── LEFT: Full-bleed vegetable image slideshow ───────────────── */}
-      <div
-        className="relative w-full lg:w-[57%] flex-shrink-0 overflow-hidden"
-        style={{ minHeight: "42vh" }}
-      >
+    <section className="relative overflow-hidden" style={{ background: "var(--navy-950)" }}>
+      {/* ── Background slideshow ── */}
+      <div className="absolute inset-0">
         {HERO_SLIDES.map((slide, i) => (
           <img
             key={slide.src}
             src={slide.src}
             alt={slide.alt}
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
+            className="absolute inset-0 w-full h-full object-cover ease-out"
             style={{
               objectPosition: slide.position,
-              opacity: i === activeSlide ? 1 : 0,
+              opacity: i === active ? 1 : 0,
+              transform: i === active ? "scale(1.07)" : "scale(1)",
+              transitionProperty: "opacity, transform",
+              transitionDuration: i === active ? `1200ms, ${SLIDE_INTERVAL_MS + 1500}ms` : "1200ms, 1200ms",
             }}
           />
         ))}
-
-        {/* Subtle gradient so the floating label stays legible over any slide */}
         <div
-          className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+          className="absolute inset-0"
           style={{
-            background: "linear-gradient(to top, rgba(14,26,12,0.55), transparent)",
+            background:
+              "linear-gradient(100deg, rgba(3,22,69,0.95) 0%, rgba(5,40,124,0.82) 42%, rgba(5,40,124,0.25) 75%, rgba(3,22,69,0.15) 100%)",
           }}
         />
-
-        {/* Floating label pinned to bottom-left of image */}
         <div
-          className="absolute bottom-6 left-6 flex items-center gap-2 px-4 py-2 rounded-full"
-          style={{
-            background: "rgba(14,26,12,0.78)",
-            border: "1px solid rgba(122,173,94,0.30)",
-          }}
-        >
-          <span
-            className="block w-1.5 h-1.5 rounded-full"
-            style={{ background: "#7aad5e" }}
-          />
-          <span
-            className="font-semibold uppercase"
-            style={{ fontSize: "9px", color: "#a8cc8c", letterSpacing: "0.12em" }}
-          >
-            Dried Vegetables
-          </span>
-        </div>
-
-        {/* Slide indicator dots */}
-        {HERO_SLIDES.length > 1 && (
-          <div className="absolute bottom-6 right-6 flex items-center gap-2">
-            {HERO_SLIDES.map((slide, i) => (
-              <button
-                key={slide.src}
-                type="button"
-                aria-label={`Show slide ${i + 1}`}
-                onClick={() => setActiveSlide(i)}
-                className="rounded-full transition-all duration-300"
-                style={{
-                  width: i === activeSlide ? "20px" : "6px",
-                  height: "6px",
-                  background:
-                    i === activeSlide ? "#7aad5e" : "rgba(245,240,232,0.45)",
-                }}
-              />
-            ))}
-          </div>
-        )}
+          className="absolute inset-x-0 bottom-0 h-1/2"
+          style={{ background: "linear-gradient(to top, rgba(3,22,69,0.7), transparent)" }}
+        />
       </div>
 
-      {/* ── RIGHT: Cream content panel ───────────────────────────────── */}
-      <div
-        className="flex-1 flex flex-col justify-center"
-        style={{
-          background: "#f5f0e8",
-          padding: "44px 32px",
-        }}
-      >
-        <div className="lg:px-8 xl:px-14">
+      {/* Large faint leaf mark */}
+      <LeafMark
+        className="absolute -right-24 top-16 w-[620px] opacity-[0.06] pointer-events-none hidden lg:block"
+        leafColor="#ffffff"
+        stemColor="#ffffff"
+      />
 
-          {/* Eyebrow */}
-          <div className="flex items-center gap-3 mb-8">
-            <span
-              className="block h-px"
-              style={{ width: "28px", background: "#7aad5e" }}
-            />
-            <span
-              className="font-semibold uppercase"
-              style={{ fontSize: "10px", color: "#7aad5e", letterSpacing: "0.14em" }}
-            >
-              From Farm to Global Markets
+      {/* ── Content ── */}
+      <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-24 md:pt-32 pb-48 md:pb-56 grid lg:grid-cols-12 gap-12 items-end min-h-[88vh]">
+        <div className="lg:col-span-7">
+          <div
+            className="inline-flex items-center gap-2.5 rounded-full pl-1.5 pr-4 py-1.5 mb-8"
+            style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.16)", backdropFilter: "blur(8px)" }}
+          >
+            <span className="flex items-center justify-center w-7 h-7 rounded-full" style={{ background: "var(--green)" }}>
+              <LeafMark className="w-4 h-4" leafColor="#ffffff" stemColor="#ffffff" />
+            </span>
+            <span className="text-xs font-semibold tracking-wide" style={{ color: "#dde5f5" }}>
+              Dried Vegetables & Chillies · Kitale, Kenya
             </span>
           </div>
 
-          {/* Heading */}
           <h1
-            className="font-bold leading-none mb-6"
-            style={{
-              fontSize: "clamp(2rem, 3.4vw, 3.2rem)",
-              color: "#1a1612",
-              letterSpacing: "-0.03em",
-              lineHeight: 1.06,
-            }}
+            className="leading-[1.02] mb-7"
+            style={{ fontSize: "clamp(2.7rem, 6.2vw, 5.4rem)", color: "#ffffff", letterSpacing: "-0.035em" }}
           >
-            Premium produce.
-            <br />
-            <span style={{ color: "#7aad5e" }}>Kenyan roots.</span>
+            Connecting Kenyan farms to{" "}
+            <span className="italic" style={{ color: "var(--green-400)" }}>
+              global tables.
+            </span>
           </h1>
 
-          {/* Body */}
-          <p
-            className="leading-relaxed mb-10"
-            style={{ fontSize: "15px", color: "#6b6258", maxWidth: "400px" }}
-          >
-            Dried vegetables and agricultural products sourced directly from
-            smallholder farmers in Kitale — delivering quality, sustainability,
-            and nutrition to local and international markets.
+          <p className="text-lg leading-relaxed mb-10 max-w-xl" style={{ color: "rgba(221,229,245,0.85)" }}>
+            Kunde, Managu, Saga, Terere and chillies, sourced from smallholder farmers, carefully dried
+            and packed to keep their nutrients for kitchens at home and abroad.
           </p>
 
-          {/* CTAs */}
-          <div className="flex gap-3 flex-wrap items-center mb-12">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 font-semibold rounded-lg transition-colors"
-              style={{
-                fontSize: "13px",
-                padding: "12px 26px",
-                background: "#1a1612",
-                color: "#f5f0e8",
-                letterSpacing: "0.02em",
-              }}
+              className="group inline-flex items-center gap-2 rounded-full font-semibold text-sm px-7 py-4 transition-all hover:shadow-[0_10px_30px_-8px_rgba(63,174,98,0.6)]"
+              style={{ background: "var(--green)", color: "#ffffff" }}
             >
-              Explore Products
-              <svg
-                className="w-3.5 h-3.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
+              Explore products
+              <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </Link>
-
             <Link
-              href="/about"
-              className="inline-flex items-center font-semibold rounded-lg transition-colors"
-              style={{
-                fontSize: "13px",
-                padding: "12px 26px",
-                color: "#1a1612",
-                border: "1px solid #d4cdc0",
-              }}
+              href="/contact"
+              className="inline-flex items-center rounded-full font-semibold text-sm px-7 py-4 transition-colors hover:bg-white hover:text-[#05287c]"
+              style={{ color: "#ffffff", border: "1.5px solid rgba(255,255,255,0.4)" }}
             >
-              Our Story
+              Request a bulk quote
             </Link>
           </div>
+        </div>
 
-          {/* ── Chilli product card ──────────────────────────────────── */}
-          <div className="mb-10">
-            <div
-              className="overflow-hidden rounded-lg"
-              style={{ height: "250px", maxWidth: "340px" }}
-            >
-              <img
-                src={CHILLI_IMAGE}
-                alt="Premium dried chilli products"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="flex items-center gap-2 mt-3">
-              <span
-                className="block w-1.5 h-1.5 rounded-full"
-                style={{ background: "#c96b3a" }}
-              />
-              <span
-                className="font-semibold uppercase"
-                style={{ fontSize: "9px", color: "#c96b3a", letterSpacing: "0.12em" }}
-              >
-                Dried Chilli
+        {/* ── Right: glass card ── */}
+        <div className="lg:col-span-5 lg:justify-self-end w-full max-w-sm hidden md:block">
+          <div
+            className="rounded-3xl p-6 animate-float"
+            style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.18)", backdropFilter: "blur(14px)" }}
+          >
+            <div className="flex items-center justify-between mb-5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "#9fd4b0" }}>
+                Our range
+              </span>
+              <span className="text-[11px] font-medium" style={{ color: "rgba(221,229,245,0.7)" }}>
+                Export grade
               </span>
             </div>
-
-            <p
-              className="mt-2 leading-relaxed"
-              style={{ fontSize: "13px", color: "#8a7d6e", maxWidth: "280px" }}
-            >
-              Fiery. Dried. Export-ready. Bold flavour and consistent heat,
-              packed for global kitchens.
-            </p>
-          </div>
-
-          {/* ── Stats row with vertical dividers ─────────────────────── */}
-          <div
-            className="flex"
-            style={{ borderTop: "1px solid #d4cdc0", paddingTop: "24px" }}
-          >
-            {STATS.map((item, i) => (
-              <div
-                key={item.label}
-                className="flex-1"
-                style={
-                  i < STATS.length - 1
-                    ? {
-                        borderRight: "1px solid #d4cdc0",
-                        paddingRight: "20px",
-                        marginRight: "20px",
-                      }
-                    : {}
-                }
-              >
-                <div
-                  className="font-bold"
-                  style={{ fontSize: "20px", color: "#1a1612" }}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {PRODUCT_CHIPS.map((p) => (
+                <span
+                  key={p}
+                  className="text-sm font-medium rounded-full px-3.5 py-1.5"
+                  style={{ background: "rgba(255,255,255,0.12)", color: "#ffffff" }}
                 >
-                  {item.value}
-                </div>
-                <div
-                  className="mt-1"
-                  style={{
-                    fontSize: "10px",
-                    color: "#8a7d6e",
-                    letterSpacing: "0.04em",
-                  }}
-                >
-                  {item.label}
-                </div>
+                  {p}
+                </span>
+              ))}
+            </div>
+            <div className="flex items-center gap-4 pt-5" style={{ borderTop: "1px solid rgba(255,255,255,0.14)" }}>
+              <img
+                src="/images/gallery/thumbs/kunde-packs.webp"
+                alt="Kunde packs"
+                className="w-16 h-16 rounded-2xl object-cover"
+              />
+              <div>
+                <p className="font-display text-lg leading-tight" style={{ color: "#ffffff" }}>
+                  Naturally dried
+                </p>
+                <p className="text-xs mt-1" style={{ color: "rgba(221,229,245,0.75)" }}>
+                  No additives · nutrients locked in
+                </p>
               </div>
-            ))}
+            </div>
           </div>
-
         </div>
       </div>
+
+      {/* ── Slide switcher with progress bars ── */}
+      <div className="absolute left-0 right-0 bottom-28 md:bottom-32 z-10">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-4 gap-3 md:gap-5">
+          {HERO_SLIDES.map((s, i) => (
+            <button key={s.src} type="button" onClick={() => setActive(i)} className="text-left group" aria-label={`Show slide: ${s.label}`}>
+              <div className="h-[3px] rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.22)" }}>
+                {i === active ? (
+                  <div
+                    key={`p-${active}`}
+                    className="h-full origin-left rounded-full"
+                    style={{ background: "var(--green-400)", animation: `progress ${SLIDE_INTERVAL_MS}ms linear forwards` }}
+                  />
+                ) : (
+                  <div className="h-full rounded-full" style={{ background: i < active ? "rgba(255,255,255,0.6)" : "transparent" }} />
+                )}
+              </div>
+              <span
+                className="hidden sm:block mt-2.5 text-xs font-medium transition-colors"
+                style={{ color: i === active ? "#ffffff" : "rgba(221,229,245,0.55)" }}
+              >
+                0{i + 1} — {s.label}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Curved bottom edge, echoing the logo's stem ── */}
+      <svg
+        className="absolute bottom-0 left-0 w-full h-[90px] md:h-[120px]"
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 120V78C380 18 980 6 1440 70v50H0z" fill="#ffffff" />
+        <path d="M0 64C400 6 960 -6 1440 56" fill="none" stroke="#3fae62" strokeWidth="2.5" opacity="0.9" />
+      </svg>
     </section>
   );
 }

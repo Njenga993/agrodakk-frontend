@@ -1,244 +1,147 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getBlogs } from "@/lib/api";
 import { getStrapiURL } from "@/lib/strapi";
+import { formatDate, readingTime } from "@/lib/blog";
+import PageHero, { Accent } from "@/components/layout/PageHero";
+import NewsletterForm from "@/components/blog/NewsletterForm";
+import LeafMark from "@/components/brand/LeafMark";
 
-// 🔧 Update this with your actual Strapi blog hero filename
-const BLOG_HERO_IMAGE = "/uploads/Langat_a822855147.jpg";
+export const metadata: Metadata = {
+  title: "Blog | Agrodakk Foods Ltd",
+  description:
+    "Market insights, sustainable agriculture updates and stories from Kenya's farming communities, from the Agrodakk Foods team in Kitale.",
+};
+
+const cover = (b: any) => b.coverImage?.url || b.images?.[0]?.url;
+const coverAlt = (b: any) => b.coverImage?.alternativeText || b.images?.[0]?.alternativeText || b.title;
 
 export default async function BlogPage() {
   let blogs: any[] = [];
   try {
-    const res = await getBlogs();
-    blogs = res.data || [];
+    blogs = (await getBlogs()).data || [];
   } catch (e) {}
 
+  const [lead, ...rest] = blogs;
+
   return (
-    <main style={{ background: "#f7f3ed" }}>
+    <main style={{ background: "var(--surface)" }}>
+      <PageHero
+        eyebrow="Insights & stories"
+        title={
+          <>
+            Notes from <Accent>the field.</Accent>
+          </>
+        }
+        description="Market insights, sustainable agriculture updates and stories from the heart of Kenya's farming communities."
+        image="/images/gallery/leaves-drying.webp"
+        imagePosition="center 50%"
+        curveColor="#f6f8fc"
+        compact
+      />
 
-      {/* ── Hero ── */}
-      <section
-        className="relative flex items-end overflow-hidden"
-        style={{ minHeight: "520px", background: "#0e1a0c" }}
-      >
-        <img
-          src={getStrapiURL(BLOG_HERO_IMAGE)}
-          alt="AgroDakk Blog"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ opacity: 0.4, objectPosition: "center 30%" }}
-        />
-        {/* Left vignette */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to right, rgba(14,26,12,0.92) 0%, rgba(14,26,12,0.55) 55%, rgba(14,26,12,0.1) 100%)",
-          }}
-        />
-        {/* Bottom fade to cream */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-40"
-          style={{ background: "linear-gradient(to bottom, transparent, #f7f3ed)" }}
-        />
-
-        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 w-full pb-24 pt-40">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="block w-8 h-px" style={{ background: "#7aad5e" }} />
-            <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#a8cc8c" }}>
-              Insights & Stories
-            </span>
-          </div>
-          <h1
-            className="font-bold leading-[1.05] mb-6"
-            style={{
-              fontSize: "clamp(2.6rem, 6vw, 4.5rem)",
-              color: "#f5f0e8",
-              letterSpacing: "-0.03em",
-              maxWidth: "680px",
-            }}
-          >
-            From the farm to
-            <br />
-            <span style={{ color: "#7aad5e" }}>your screen.</span>
-          </h1>
-          <p className="text-lg leading-relaxed" style={{ color: "#c8bfaa", maxWidth: "520px" }}>
-            Market insights, sustainable agriculture updates, and stories from the heart of Kenya's farming communities.
-          </p>
-        </div>
-      </section>
-
-      {/* ── Blog Grid ── */}
-      <section className="py-24" style={{ background: "#f7f3ed" }}>
+      <section className="relative z-10 -mt-14 md:-mt-20 pb-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-8">
-          
-          {blogs.length === 0 ? (
-            // ── Empty State ──
-            <div
-              className="flex flex-col items-center justify-center text-center py-24 rounded-2xl"
-              style={{ background: "#ffffff", border: "1px solid #e4ddd2" }}
-            >
-              <div
-                className="w-14 h-14 rounded-xl flex items-center justify-center mb-5"
-                style={{ background: "rgba(61,92,53,0.06)", border: "1px solid #e4ddd2" }}
-              >
-                <svg className="w-7 h-7" style={{ color: "#c8dbb8" }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-2" style={{ color: "#1e2a1a" }}>
-                Articles Coming Soon
-              </h3>
-              <p className="text-sm max-w-sm" style={{ color: "#a89d8e" }}>
-                We're working on insightful stories about agriculture and our journey. Check back soon.
-              </p>
+          {!lead ? (
+            <div className="text-center rounded-[28px] bg-white py-24 px-6" style={{ border: "1px solid var(--line)" }}>
+              <p className="font-display text-2xl mb-2" style={{ color: "var(--navy)" }}>Articles coming soon</p>
+              <p style={{ color: "var(--body)" }}>We're writing stories about agriculture and our journey. Check back soon.</p>
             </div>
           ) : (
-            // ── Grid Layout ──
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {blogs.map((blog: any) => {
-                const imageUrl = blog.coverImage?.url || blog.images?.[0]?.url;
-                const imageAlt = blog.coverImage?.alternativeText || blog.images?.[0]?.alternativeText || blog.title;
+            <>
+              {/* ── Lead story ── */}
+              <Link
+                href={`/blog/${lead.slug}`}
+                className="group grid lg:grid-cols-2 rounded-[28px] bg-white overflow-hidden mb-8 transition-shadow hover:shadow-[0_40px_70px_-35px_rgba(5,40,124,0.4)]"
+                style={{ border: "1px solid var(--line)", boxShadow: "0 30px 60px -30px rgba(5,40,124,0.3)" }}
+              >
+                <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden" style={{ background: "var(--navy-50)" }}>
+                  {cover(lead) && (
+                    <img src={getStrapiURL(cover(lead))} alt={coverAlt(lead)} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  )}
+                  <span className="absolute top-5 left-5 text-xs font-bold uppercase tracking-[0.14em] rounded-full px-3.5 py-1.5 text-white" style={{ background: "var(--green)" }}>
+                    Latest
+                  </span>
+                </div>
+                <div className="p-8 md:p-12 flex flex-col justify-center">
+                  <div className="flex items-center gap-3 text-sm mb-5" style={{ color: "var(--muted)" }}>
+                    <span>{formatDate(lead.publishedDate)}</span>
+                    <span className="w-1 h-1 rounded-full" style={{ background: "var(--line)" }} />
+                    <span>{readingTime(lead.content)} min read</span>
+                  </div>
+                  <h2 className="leading-[1.1] mb-5 transition-colors group-hover:text-[#0e6d2f]" style={{ fontSize: "clamp(1.8rem, 3.2vw, 2.6rem)", color: "var(--navy)" }}>
+                    {lead.title}
+                  </h2>
+                  <p className="text-lg leading-relaxed mb-8 line-clamp-3" style={{ color: "var(--body)" }}>
+                    {lead.excerpt}
+                  </p>
+                  <div className="flex items-center justify-between pt-6" style={{ borderTop: "1px dashed var(--line)" }}>
+                    <span className="text-sm font-medium" style={{ color: "var(--navy-900)" }}>{lead.author ? `By ${lead.author}` : "Agrodakk team"}</span>
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "var(--green)" }}>
+                      Read article
+                      <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </Link>
 
-                return (
+              {/* ── Grid ── */}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {rest.map((blog) => (
                   <Link
                     key={blog.documentId}
                     href={`/blog/${blog.slug}`}
-                    className="group block rounded-2xl overflow-hidden transition-shadow duration-300 hover:shadow-lg"
-                    style={{ background: "#ffffff", border: "1px solid #e4ddd2" }}
+                    className="group flex flex-col rounded-[26px] bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_50px_-24px_rgba(5,40,124,0.35)]"
+                    style={{ border: "1px solid var(--line)" }}
                   >
-                    {/* Image */}
-                    <div className="aspect-[16/10] overflow-hidden" style={{ background: "#e4ddd2" }}>
-                      {imageUrl ? (
-                        <img
-                          src={getStrapiURL(imageUrl)}
-                          alt={imageAlt}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <svg className="w-10 h-10" style={{ color: "#d0c8b8" }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
-                          </svg>
-                        </div>
+                    <div className="relative aspect-[16/10] overflow-hidden" style={{ background: "var(--navy-50)" }}>
+                      {cover(blog) && (
+                        <img src={getStrapiURL(cover(blog))} alt={coverAlt(blog)} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
                       )}
+                      <span className="absolute top-4 left-4 text-xs font-semibold rounded-full px-3 py-1.5 bg-white/95" style={{ color: "var(--navy)" }}>
+                        {formatDate(blog.publishedDate)}
+                      </span>
                     </div>
-
-                    {/* Content */}
-                    <div className="p-6 lg:p-7">
-                      {/* Meta Row */}
-                      <div className="flex items-center gap-2 mb-4 min-h-[20px]">
-                        {blog.category && (
-                          <span
-                            className="text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded"
-                            style={{ color: "#3d5c35", background: "rgba(61,92,53,0.06)" }}
-                          >
-                            {blog.category}
-                          </span>
-                        )}
-                        {blog.publishedDate && (
-                          <>
-                            <span className="w-1 h-1 rounded-full flex-shrink-0" style={{ background: "#d0c8b8" }} />
-                            <span className="text-xs" style={{ color: "#a89d8e" }}>
-                              {new Date(blog.publishedDate).toLocaleDateString("en-US", {
-                                month: "short",
-                                day: "numeric",
-                                year: "numeric",
-                              })}
-                            </span>
-                          </>
-                        )}
-                      </div>
-
-                      {/* Title */}
-                      <h3
-                        className="text-lg font-semibold leading-snug mb-3 line-clamp-2 transition-colors duration-200 group-hover:text-[#3d5c35]"
-                        style={{ color: "#1e2a1a" }}
-                      >
+                    <div className="flex flex-col flex-1 p-7">
+                      <h3 className="font-display text-xl md:text-2xl leading-snug mb-3 transition-colors group-hover:text-[#0e6d2f]" style={{ color: "var(--navy-900)" }}>
                         {blog.title}
                       </h3>
-
-                      {/* Excerpt */}
-                      <p className="text-sm leading-relaxed line-clamp-3 mb-5" style={{ color: "#6b6355" }}>
-                        {blog.excerpt || "Discover insights into sustainable agriculture, market trends, and the journey of Kenyan produce from farm to table."}
+                      <p className="text-sm leading-relaxed line-clamp-3 mb-6 flex-1" style={{ color: "var(--body)" }}>
+                        {blog.excerpt}
                       </p>
-
-                      {/* Footer / Read More */}
-                      <div
-                        className="flex items-center justify-between pt-4 -mx-6 -mb-6 lg:-mx-7 lg:-mb-7 px-6 lg:px-7 pb-6 lg:pb-7"
-                        style={{ borderTop: "1px solid #f0ebe0" }}
-                      >
-                        {blog.author ? (
-                          <p className="text-xs font-medium truncate mr-4" style={{ color: "#8a7d6e" }}>
-                            By {blog.author}
-                          </p>
-                        ) : (
-                          <div />
-                        )}
-                        <span
-                          className="flex items-center gap-1.5 text-xs font-semibold flex-shrink-0 transition-colors duration-200 group-hover:gap-2.5"
-                          style={{ color: "#3d5c35" }}
-                        >
-                          Read
-                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M5 12h14" />
-                            <path d="m12 5 7 7-7 7" />
-                          </svg>
-                        </span>
+                      <div className="flex items-center justify-between pt-5 text-xs" style={{ borderTop: "1px dashed var(--line)", color: "var(--muted)" }}>
+                        <span>{blog.author ? `By ${blog.author}` : "Agrodakk team"}</span>
+                        <span>{readingTime(blog.content)} min read</span>
                       </div>
                     </div>
                   </Link>
-                );
-              })}
-            </div>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </section>
 
-      {/* ── Newsletter / CTA Section ── */}
-      <section style={{ background: "#1e2a1a", borderTop: "1px solid rgba(122,173,94,0.1)", borderBottom: "1px solid rgba(122,173,94,0.1)" }}>
-        <div className="max-w-3xl mx-auto px-5 lg:px-8 py-20 text-center">
-          <div className="flex items-center gap-3 mb-6 justify-center">
-            <span className="block w-8 h-px" style={{ background: "#7aad5e" }} />
-            <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#7aad5e" }}>
-              Stay Updated
-            </span>
-            <span className="block w-8 h-px" style={{ background: "#7aad5e" }} />
+      {/* ── Newsletter ── */}
+      <section className="pb-24">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8">
+          <div className="relative rounded-[32px] overflow-hidden px-8 py-14 md:px-14 md:py-16 grid lg:grid-cols-2 gap-10 items-center text-white" style={{ background: "linear-gradient(150deg, var(--navy) 0%, var(--navy-950) 100%)" }}>
+            <LeafMark className="absolute -left-12 -top-10 w-[340px] opacity-[0.06] pointer-events-none" leafColor="#ffffff" stemColor="#ffffff" />
+            <div className="relative">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "#9fd4b0" }}>Stay updated</span>
+              <h2 className="mt-4 mb-3 leading-tight" style={{ fontSize: "clamp(1.9rem, 3.6vw, 2.8rem)" }}>
+                Farm-fresh insights, <span className="italic" style={{ color: "var(--green-400)" }}>in your inbox.</span>
+              </h2>
+              <p style={{ color: "rgba(221,229,245,0.78)" }}>Updates on new products, agricultural insights and partnerships. No spam.</p>
+            </div>
+            <div className="relative">
+              <NewsletterForm />
+            </div>
           </div>
-          <h2
-            className="text-2xl md:text-3xl font-bold mb-4"
-            style={{ color: "#f5f0e8", letterSpacing: "-0.02em" }}
-          >
-            Get Farm-Fresh Insights
-          </h2>
-          <p className="text-sm leading-relaxed mb-8" style={{ color: "#6a7d62", maxWidth: "420px", margin: "0 auto" }}>
-            Subscribe to our newsletter for updates on new products, agricultural insights, and partnerships.
-          </p>
-          
-          <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="flex-1 px-5 py-3.5 rounded-lg text-sm outline-none transition-all focus:ring-2 focus:ring-[#7aad5e]/30"
-              style={{
-                border: "1px solid rgba(122,173,94,0.2)",
-                background: "rgba(255,255,255,0.05)",
-                color: "#e8f0e0",
-              }}
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 text-sm font-semibold px-6 py-3.5 rounded-lg transition-colors text-white flex-shrink-0"
-              style={{ background: "#3d5c35" }}
-            >
-              Subscribe
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </button>
-          </form>
         </div>
       </section>
-
     </main>
   );
 }

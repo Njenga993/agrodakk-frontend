@@ -7,7 +7,8 @@ export function getStrapiURL(path?: string): string {
     const filename = path.split('/').pop();
     return '/uploads/' + filename;
   }
-  if (path.startsWith('/uploads/')) {
+  // Any root-relative path (/uploads/..., /images/...) is already served from /public
+  if (path.startsWith('/')) {
     return path;
   }
   return '/uploads/' + path;
