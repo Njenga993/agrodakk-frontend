@@ -18,7 +18,7 @@ export default function NotificationBar() {
 
           <p className="text-xs leading-snug truncate" style={{ color: "#C3CDE3" }}>
             <span className="font-semibold" style={{ color: "#E9EFFA" }}>
-              Now shipping internationally
+              Now shipping locally & internationally
             </span>
             <span className="hidden sm:inline" style={{ color: "#9FB0D4" }}>
               {" "}— Premium dried vegetables and chillies from Kenya to the world.

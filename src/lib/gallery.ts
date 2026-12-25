@@ -21,8 +21,6 @@ export const GALLERY_CATEGORIES: { id: GalleryCategory | "all"; label: string }[
 ];
 
 export const GALLERY_IMAGES: GalleryImage[] = [
-  { file: "factory-exterior", alt: "Agrodakk Foods processing facility exterior", caption: "Our processing facility in Kitale", category: "facility", orientation: "landscape" },
-  { file: "team-at-factory", alt: "Agrodakk team standing in front of the facility", caption: "The Agrodakk team at the factory", category: "team", orientation: "landscape" },
   { file: "sorting-fresh-leaves", alt: "Staff hand-sorting fresh green leaves on drying trays", caption: "Hand-sorting fresh leaves before drying", category: "processing", orientation: "landscape" },
   { file: "kunde-packs", alt: "Packs of dried Kunde cowpea leaves", caption: "Kunde — dehydrated cowpea leaves", category: "products", orientation: "square" },
   { file: "staff-trio-banner", alt: "Three staff members beside the Agrodakk banner", caption: "Connecting farmers to global markets", category: "team", orientation: "portrait" },
@@ -42,7 +40,6 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   { file: "kunde-packs-table", alt: "Kunde packs laid out on a table", caption: "Kunde fresh off the packing line", category: "products", orientation: "square" },
   { file: "staff-with-banner-3", alt: "Staff member beside the Agrodakk banner", caption: "Our people", category: "team", orientation: "portrait" },
   { file: "kunde-saga-packs", alt: "Kunde and Saga packs", caption: "Kunde and Saga", category: "products", orientation: "landscape" },
-  { file: "team-at-factory-wide", alt: "Wide shot of the team at the facility", caption: "One team, from farm to pack", category: "team", orientation: "landscape" },
   { file: "saga-kunde-packs-stack", alt: "Stack of Saga and Kunde packs", caption: "Saga and Kunde stacked", category: "products", orientation: "portrait" },
   { file: "staff-with-banner-4", alt: "Staff member beside the Agrodakk banner", caption: "Our people", category: "team", orientation: "portrait" },
 ];
