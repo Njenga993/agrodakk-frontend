@@ -102,7 +102,7 @@ export default async function CTASection() {
           {/* ── Photo with location card ── */}
           <div className="relative min-h-[360px] lg:min-h-full">
             <img
-              src="/images/gallery/sorting-fresh-leaves.webp"
+              src="/images/gallery/sorting-fresh-leaves.webp "
               alt="Agrodakk Foods facility in Kitale"
               className="absolute inset-0 w-full h-full object-cover"
             />
